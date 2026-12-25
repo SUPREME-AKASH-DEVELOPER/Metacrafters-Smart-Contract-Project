@@ -1,79 +1,27 @@
-# Smart-Contract-Project (for my metaceafters assignment of Functions and Errors - ETH + AVAX)
+# School grades on a contract
 
+A small gradebook in Solidity, written to practise turning down bad input with a clear reason.
 
-Certainly! Here's a README file for your Solidity contract:
+| Action | It says no when |
+| --- | --- |
+| `addStudent` | The ID is 0, or already taken |
+| `addGrade` | There's no such student, or the grade is over 100 |
+| `updateGrade` | The old grade isn't there to change |
+| `getStudent` | There's no such student |
 
----
+Every change is also announced as an event, so an app could follow along.
 
-# Grading System Smart Contract
+## Try it
 
-This Solidity smart contract implements a simple grading system where you can add students and their grades.
+```sh
+npm install
+npm test
+```
 
-## Features
+Three tests run on your own machine, with no wallet. You can also paste `contracts/SchoolGradingSystem.sol` into [Remix](https://remix.ethereum.org).
 
-- Add students along with their unique ID and name.
-- Add grades for each student.
-- Update grades for students.
-- Retrieve student information including grades.
+## Worth knowing
 
-## Requirements
+This is an exercise, not something for a real school. Anyone can add or change a grade, and everything on a public chain can be read by anyone. A real one would limit who can write and keep names off the chain.
 
-- Solidity Compiler ^0.8.10
-
-## Usage
-
-Follow these steps to use the Grading System Smart Contract:
-
-### Compile the contract:
-
-Compile the Solidity contract using a Solidity compiler version ^0.8.10.
-
-### Deploy the contract:
-
-Deploy the compiled contract to your Ethereum development environment or testnet.
-
-### Interact with the contract:
-
-- Use `addStudent` to add a new student.
-- Use `addGrade` to add a grade for a student.
-- Use `updateGrade` to update a grade for a student.
-- Use `getStudent` to retrieve student information.
-
-### Integrate into your project:
-
-Integrate the contract into your decentralized application (DApp) or project.
-
-4. Deploy the compiled contract to your preferred Ethereum development environment or testnet.
-
-## Contract Details
-
-### Struct
-
-#### Student
-
-- **id**: Unique identifier for the student.
-- **name**: Name of the student.
-- **grades**: Array containing grades of the student.
-
-### Functions
-
-- **addStudent(uint256 id, string memory name)**: Add a new student to the system.
-- **addGrade(uint256 id, uint256 grade)**: Add a grade for a specific student.
-- **updateGrade(uint256 id, uint256 oldGrade, uint256 newGrade)**: Update a grade for a specific student.
-- **getStudent(uint256 id) public view returns (uint256, string memory, uint256[] memory)**: Get student information including grades.
-
-### Events
-
-- **StudentAdded(uint256 id, string name)**: Fired when a new student is added.
-- **GradeAdded(uint256 id, uint256 grade)**: Fired when a grade is added for a student.
-- **GradeUpdated(uint256 id, uint256 oldGrade, uint256 newGrade)**: Fired when a grade is updated for a student.
-
-## License
-
-This project is licensed under the terms of the MIT license. 
-
-
----
-
-
-https://www.loom.com/share/5d8148679e5f43189010bb7b21deada4?sid=83bdf349-3506-460c-b004-d6f76abdf117
+Made for the Metacrafters course on functions and errors.
